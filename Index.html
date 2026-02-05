@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Index.css">
+    <title>inicio</title>
+    <style>
+        .error-message {
+            color: brown;
+            display: none;
+            margin-top: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <label for="username">usuario:</label><br>
+    <input type="text" id="username"><br><br>
+    <span id="userError" class="error-message"> El usuario solo permite letras.</span>
+    <br>
+
+    <label for="email">ingrese correo:</label><br>
+    <input type="email"id="correo"><br><br>
+    <span id="emailError" class="error-message"> El correo no es valido.</span>
+    <br>
+
+    <label for="password">contraseña:</label><br>
+    <input type="password"id="password"><br><br>
+    <span id="passError" class="error-message"> El usuario solo permite numeros.</span>
+    <br>
+
+
+
+   <button onclick="login()">entrar</button>
+
+   <p id="errormsg" class="error-message">  
+    usuario o contraseña incorrectos
+    </p>
+
+
+    <script> 
+        function login(){ 
+
+            const user = document.getElementById("username").value;
+            const email = document.getElementById("correo").value;
+            const pass = document.getElementById("password").value;
+    
+
+            document.getElementById("userError").style.display = "none";
+            document.getElementById("emailError").style.display = "none";
+            document.getElementById("passError").style.display = "none";
+            
+     
+            const userRegex = /^[a-zA-Z]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const passRegex = /^[0-9]+$/;
+
+            if(!userRegex.test(user)) {
+                document.getElementById("userError").style.display="block";
+                return
+            }
+            if(!emailRegex.test(email)) {
+                document.getElementById("emailError").style.display="block";
+                return
+            }
+            if(!passRegex.test(pass)) {
+                document.getElementById("passError").style.display="block";
+                return
+            }
+
+            if(user === "cemga" && email === "cemga@colegio.com" && pass ==="123"){
+                alert("bienvenido" + user);
+                window.location.href = "yo.html";
+
+            } else {
+                document.getElementById("errorMsg").style.display = "block";
+                alert("datos incorrectos");
+            }
+        }
+    </script>
+
+</body>
+</html>

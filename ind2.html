@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title style="color: rgb(143, 218, 236);">inicio</title>
+    <link rel="stylesheet" href="Index.css">
+</head>
+<body>
+     <label for="username">usuario:</label><br>
+    <input type="text" id="username"><br><br>
+
+     <label for="email">ingrese correo:</label><br>
+    <input type="email"id="correo"><br><br>
+
+    <label for="password">contraseña:</label><br>
+    <input type="password"id="password"><br><br>
+
+
+   <button onclick="login()">entrar</button>
+   <p id="errormsg" style= "color: rgb(99, 46, 87); display:none;">  
+    
+
+   </p>
+
+<script> 
+function login(){
+    const user = document.getElementById("username").value;
+      const email = document.getElementById("correo").value;
+    const pass = document.getElementById("password").value;
+    const errormsg = document.getElementById("errormsg");
+
+
+if(user === "admin" && email === "cemga@colegio.com" && pass ==="c3mga2025"){
+ alert("bienvenido" + user);
+ window.location.href = "pag2.html";
+
+ } else {
+     alert("datos incorrectos");
+    errormsg.style.display = "block";
+
+
+  }
+}
+
+</script>
+
+</body>
+</html>
